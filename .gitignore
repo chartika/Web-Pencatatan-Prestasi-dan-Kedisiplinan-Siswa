@@ -1,0 +1,39 @@
+# Environment dan konfigurasi rahasia
+/.env
+/.env.*
+!/.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build
+/public/build/
+/public/hot
+/public/storage
+
+# Storage dan data pengguna
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/app/private/*
+/storage/app/public/*
+
+# Bootstrap cache
+/bootstrap/cache/*
+
+# Database backup
+*.sql
+*.dump
+*.backup
+
+# File sementara
+*.log
+.phpunit.cache
+composer-*.lock
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
