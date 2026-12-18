@@ -68,6 +68,16 @@ RUN printf 'server {\n\
     charset utf-8;\n\
     client_max_body_size 50M;\n\
 \n\
+    # Security headers\n\
+    add_header X-Content-Type-Options "nosniff" always;\n\
+    add_header X-Frame-Options "SAMEORIGIN" always;\n\
+    add_header X-XSS-Protection "1; mode=block" always;\n\
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;\n\
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;\n\
+    # Note: Content-Security-Policy is intentionally omitted to avoid\n\
+    # breaking external font loading (fonts.googleapis.com) in production.\n\
+    # Add a strict CSP only after testing font and asset loading.\n\
+\n\
     location / {\n\
         try_files $uri $uri/ /index.php?$query_string;\n\
     }\n\
