@@ -37,3 +37,8 @@ composer-*.lock
 # Sistem operasi
 .DS_Store
 Thumbs.db
+
+# File duplikat dengan hostname komputer
+*-LAPTOP-*.php
+*-DESKTOP-*.php
+*-PC-*.php
